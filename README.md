@@ -230,26 +230,15 @@ streamlit run main.py
 
 ## 📸 Demo
 
-### Home Page
 
-![alt text](<Screenshot 2026-07-01 193335.png>)
-![alt text](<Screenshot 2026-07-01 193439.png>)
+<img width="677" height="402" alt="Screenshot 2026-07-01 193315" src="https://github.com/user-attachments/assets/9a9a6d51-94ac-4f9d-91f1-274b402b5a5c" />
 
-```
-images/home.png
-```
+<img width="628" height="428" alt="Screenshot 2026-07-01 193335" src="https://github.com/user-attachments/assets/e877148a-7aaf-449d-88e8-f8fd86ca15a8" />
+
+<img width="652" height="581" alt="Screenshot 2026-07-01 193439" src="https://github.com/user-attachments/assets/efa39121-e33d-4fd4-b0a4-f88369b23e89" />
 
 ---
 
-### Generated Summary
-
-> Add a screenshot here
-
-```
-images/output.png
-```
-
----
 
 ## 🎯 Example Papers
 
