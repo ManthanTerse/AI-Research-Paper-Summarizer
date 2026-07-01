@@ -1,0 +1,17 @@
+{
+    "name": null,
+    "input_variables": [
+        "length_input",
+        "paper_input",
+        "style_input"
+    ],
+    "optional_variables": [],
+    "output_parser": null,
+    "partial_variables": {},
+    "metadata": null,
+    "tags": null,
+    "template": "\n    You are an expert AI researcher.\n\n    Summarize the paper:\n\n    {paper_input}\n\n    Requirements:\n    - Explanation Style: {style_input}\n    - Explanation Length: {length_input}\n\n    If length is:\n    - Short \u2192 150 words\n    - Medium \u2192 400 words\n    - Long \u2192 1000+ words\n\n    Your response should include:\n\n    1. Overview\n    2. Problem Statement\n    3. Motivation\n    4. Methodology\n    5. Mathematical Equations\n    6. Architecture\n    7. Advantages\n    8. Limitations\n    9. Applications\n    10. Key Takeaways\n\n    Use markdown headings.\n\n    Do not hallucinate.\n    ",
+    "template_format": "f-string",
+    "validate_template": true,
+    "_type": "prompt"
+}
