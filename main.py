@@ -19,10 +19,8 @@ model = ChatHuggingFace(llm=llm)
 
 st.header("Research Tool") 
 
-paper_input = st.selectbox(
-    "Select Research Paper",
-    ["Attention Is All You Need", "BERT", "GPT-3", "Word2Vec"]
-) 
+paper_input = st.text_area("Enter the research paper text here",
+    placeholder="Paste the research paper text here...", height=200)
 
 style_input = st.selectbox(
     "Select Explanation Style",
@@ -49,9 +47,9 @@ if st.button("Summarize"):
 
     try:
         st.write("Sending request to model...")
-        result = model.invoke(prompt) 
-        st.write("Received response ✅")
-        st.markdown(result.content)
+        result = model.stream(prompt) 
+        for chunk in result:
+            st.markdown(chunk.content)
 
     except Exception as e:
         st.error(e)
