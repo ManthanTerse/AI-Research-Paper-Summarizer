@@ -126,4 +126,6 @@ instance/
 # ==========================
 # Python Version
 # ==========================
-.python-versio
+.python-version
+
+mlruns

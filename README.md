@@ -1,292 +1,211 @@
-# 📚 AI Research Paper Summarizer
+# AI Research Paper Summarizer
 
-An AI-powered web application that generates intelligent summaries of popular AI research papers using **LangChain**, **Hugging Face**, and **Streamlit**.
+An AI-powered web application that generates customizable summaries of research papers using **LangChain, Groq API, Hugging Face, and Streamlit**.
 
-Users can customize the explanation style and summary length to better understand complex research papers such as **Attention Is All You Need**, **BERT**, **GPT-3**, and **Word2Vec**.
+The project also integrates **Prometheus, Grafana, and MLflow** to provide LLM observability, performance monitoring, and experiment tracking as part of Track 4 (Observability for AI) of the Observability Hackathon 2026.
 
----
+## Features
 
-## 🚀 Features
+- **Research Paper Summarization:** Generate summaries of popular AI and ML research papers.
+- **Custom Explanation Styles:** Simple, Intuitive, Code-Oriented, and Math Heavy.
+- **Adjustable Length:** Short, Medium, and Long summaries.
+- **LLM Inference:** Uses Groq API with Llama 3.3 70B.
+- **Observability:** Monitor requests, latency, and token consumption using Prometheus and Grafana.
+- **Experiment Tracking:** Track model parameters, execution metrics, and generated summaries using MLflow.
+- **Interactive Interface:** Streamlit-based UI with streaming responses.
 
-- 📄 Summarize popular AI research papers
-- 🎯 Multiple explanation styles
-  - Simple
-  - Intuitive
-  - Code-Oriented
-  - Math Heavy
-- 📏 Adjustable summary length
-  - Short
-  - Medium
-  - Long
-- 🤖 Powered by Large Language Models (LLMs)
-- 🎨 Clean and interactive Streamlit interface
-- 🔐 Secure API key management using `.env`
+## Tech Stack
 
----
+| Category | Technologies |
+|---|---|
+| Frontend | Streamlit |
+| LLM Framework | LangChain |
+| LLM Provider | Groq, Hugging Face |
+| Monitoring | Prometheus, Grafana |
+| Experiment Tracking | MLflow |
+| Infrastructure | Docker, Docker Compose |
+| Language | Python 3.12 |
 
-## 🛠️ Tech Stack
+## Project Structure
 
-### Languages
-- Python
-
-### Frameworks & Libraries
-- Streamlit
-- LangChain
-- Hugging Face
-- Python-dotenv
-
-### LLM
-- Hugging Face Inference API
-
----
-
-## 📂 Project Structure
-
-```
+```text
 AI-Research-Paper-Summarizer/
 │
 ├── main.py
 ├── prompt_template.py
 ├── template.json
+├── prometheus.yml
+├── docker-compose.yml
 ├── requirements.txt
 ├── .env
 ├── .gitignore
 └── README.md
 ```
 
----
-
-## 🏗️ System Architecture
+## System Architecture
 
 ```mermaid
 flowchart TD
+    A[User] --> B[Streamlit Application]
+    B --> C[Prompt Engineering]
+    C --> D[LangChain PromptTemplate]
+    D --> E[Groq API]
+    E --> F[Generated Summary]
+    F --> B
 
-subgraph User
-A["👤 User"]
-end
+    E --> G[Prometheus Exporter]
+    G --> H[Prometheus]
+    H --> I[Grafana Dashboard]
 
-subgraph Frontend
-B["🖥️ Streamlit Interface"]
-C["📋 Select Research Paper"]
-D["🎨 Choose Explanation Style"]
-E["📏 Choose Summary Length"]
-end
-
-subgraph Prompt_Engineering
-F["📄 PromptTemplate"]
-G["🔄 Prompt Formatting"]
-end
-
-subgraph LangChain
-H["🧠 ChatHuggingFace"]
-I["⚙️ HuggingFaceEndpoint"]
-end
-
-subgraph LLM
-J["🤖 Hugging Face Model"]
-end
-
-subgraph Output
-K["📖 AI Generated Summary"]
-L["🖥️ Streamlit Output"]
-end
-
-subgraph Environment
-M["🔐 .env
-API Token"]
-end
-
-A --> B
-B --> C
-B --> D
-B --> E
-
-C --> F
-D --> F
-E --> F
-
-F --> G
-G --> H
-H --> I
-I --> J
-
-M --> I
-
-J --> K
-K --> L
-L --> A
-```
-
----
-
-## 🚀 Project Workflow
-
-```text
-                    ┌────────────────────────────┐
-                    │          👤 User           │
-                    └─────────────┬──────────────┘
-                                  │
-                                  ▼
-                  ┌──────────────────────────────┐
-                  │     🖥️ Streamlit Web App      │
-                  │  - Select Research Paper     │
-                  │  - Select Style              │
-                  │  - Select Length             │
-                  └─────────────┬────────────────┘
-                                │
-                                ▼
-                  ┌──────────────────────────────┐
-                  │   📄 LangChain PromptTemplate │
-                  │  Generates Dynamic Prompt     │
-                  └─────────────┬────────────────┘
-                                │
-                                ▼
-                  ┌──────────────────────────────┐
-                  │      🧠 LangChain Engine      │
-                  │  ChatHuggingFace Wrapper      │
-                  └─────────────┬────────────────┘
-                                │
-                                ▼
-                  ┌──────────────────────────────┐
-                  │ 🤖 Hugging Face LLM Endpoint  │
-                  │   (DeepSeek / GLM / Qwen)     │
-                  └─────────────┬────────────────┘
-                                │
-                                ▼
-                  ┌──────────────────────────────┐
-                  │    📚 AI Generated Summary    │
-                  └─────────────┬────────────────┘
-                                │
-                                ▼
-                    ┌──────────────────────────┐
-                    │   🖥️ Streamlit Display    │
-                    └──────────────────────────┘
+    E --> J[MLflow Tracking]
 ```
 
 --- 
 
+# Screenshots & Demo:
 
-## ⚙️ Installation
+### 1. Streamlit Application
 
-### Clone the repository
+The main interface for selecting research papers, customizing explanation styles, and generating summaries.
+![Streamlit Application](images/streamlit_app.png)
+![Streamlit Application](images/output.png)
+
+### 2. Grafana Observability Dashboard
+
+Real-time visualization of summarization requests, request distribution, response latency, and token consumption.
+![Grafana Dashboard](images/grafana_dashboard.png)
+
+### 3. MLflow Experiment Tracking
+
+Tracks experiment parameters, execution metrics, and generated summary artifacts.
+![MLflow Tracking](images/mlflow_tracking.png)
+![MLflow Tracking](images/artifacts.png)
+
+
+### 4. Prometheus Targets
+
+Displays the health status of the application's Prometheus metrics exporter.
+![Prometheus Targets](images/prometheus_targets.png)
+
+---
+
+## Observability Architecture
+
+The project uses three tools to monitor and track LLM performance.
+
+### 1. Prometheus
+
+Exposes application metrics on port `8000`.
+
+| Metric | Description |
+|---|---|
+| `summarizer_requests_total` | Total summarization requests |
+| `summarizer_latency_seconds` | Response generation latency |
+| `summarizer_tokens_estimated_total` | Estimated token consumption |
+
+### 2. Grafana
+
+Provides dashboards for monitoring:
+
+- Total summarization requests
+- Requests by explanation style
+- P95 response latency
+- Token consumption rate
+
+**Dashboard:** `http://localhost:3000`
+
+### 3. MLflow
+
+Tracks experiments under the `AI_Research_Paper_Summarizer` experiment.
+
+- Parameters: Paper, style, length, and model.
+- Metrics: Latency, output character count, and estimated tokens.
+- Artifacts: Generated summary text files.
+
+**MLflow UI:** `http://localhost:5000`
+
+## Installation and Setup
+
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/AI-Research-Paper-Summarizer.git
+git clone https://github.com/ManthanTerse/AI-Research-Paper-Summarizer.git
 
 cd AI-Research-Paper-Summarizer
 ```
 
----
-
-### Create Virtual Environment
-
-Windows
+### 2. Create a Virtual Environment
 
 ```bash
 python -m venv env
-```
 
-Activate
+# Windows
+.\env\Scripts\activate
 
-```bash
-env\Scripts\activate
-```
-
----
-
-### Install Dependencies
-
-```bash
+# Install dependencies
 pip install -r requirements.txt
 ```
 
----
+### 3. Configure Environment Variables
 
-### Create a `.env` file
+Create a `.env` file in the project root:
 
 ```env
-HUGGINGFACEHUB_API_TOKEN=your_api_key_here
+GROQ_API_KEY=your_groq_api_key
+HUGGINGFACEHUB_API_TOKEN=your_huggingface_token
 ```
 
----
+## Running the Application
 
-### Run the application
+Start the following services in separate terminals.
+
+**Terminal 1: Prometheus and Grafana**
 
 ```bash
-streamlit run main.py
+docker compose up -d
 ```
 
----
+- Prometheus: http://localhost:9090
+- Prometheus Targets: http://localhost:9090/targets
+- Grafana: http://localhost:3000
 
-## 💡 How It Works
+**Terminal 2: MLflow**
 
-1. Select a research paper.
-2. Choose an explanation style.
-3. Select the desired summary length.
-4. Click **Summarize**.
-5. The application generates a structured AI-powered summary using an LLM.
-
----
-
-## 📸 Demo
-
-### Home Page
-
-![alt text](<Screenshot 2026-07-01 193335.png>)
-![alt text](<Screenshot 2026-07-01 193439.png>)
-
-```
-images/home.png
+```bash
+python -m mlflow ui --port 5000
 ```
 
----
+- MLflow: http://localhost:5000
 
-### Generated Summary
+**Terminal 3: Streamlit Application**
 
-> Add a screenshot here
-
-```
-images/output.png
+```bash
+python -m streamlit run main.py
 ```
 
----
+- Application: http://localhost:8501
 
-## 🎯 Example Papers
+## Usage
 
-- Attention Is All You Need
-- BERT
-- GPT-3
-- Word2Vec
+1. Open the Streamlit application.
+2. Select a research paper.
+3. Choose an explanation style and summary length.
+4. Generate the summary.
+5. Monitor application metrics through Grafana and Prometheus.
+6. View experiment runs and generated artifacts in MLflow.
 
----
+## Future Improvements
 
-## 🔮 Future Improvements
+- Support custom research paper PDF uploads.
+- Integrate RAG using FAISS or Qdrant.
+- Add distributed tracing using OpenTelemetry and Grafana Tempo.
+- Integrate centralized logging using Grafana Loki.
+- Support PDF export for generated summaries.
 
-- Upload custom research papers (PDF)
-- PDF summarization
-- Semantic search using embeddings
-- Vector Database integration (FAISS/ChromaDB)
-- RAG (Retrieval-Augmented Generation)
-- Citation generation
-- Export summaries as PDF
-- Multi-model support (Gemini, Groq, Ollama)
-
----
-
-## 📚 Concepts Used
-
-- Prompt Engineering
-- Prompt Templates
-- LangChain
-- Large Language Models (LLMs)
-- Generative AI
-- Streamlit
-- Environment Variables
-
----
-
-## 👨‍💻 Author
+## Author
 
 **Manthan Terse**
 
-If you found this project helpful, consider giving it a ⭐ on GitHub!
+- GitHub: [ManthanTerse](https://github.com/ManthanTerse)
+
+If you find this project useful, consider giving it a star.
