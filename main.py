@@ -133,6 +133,7 @@ if st.button("Summarize", type="primary"):
             SUMMARY_LATENCY.labels(
                 style=style_input
             ).observe(latency)
+
             ESTIMATED_TOKENS.labels(
                 token_type="prompt"
             ).inc(input_tokens)

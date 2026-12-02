@@ -171,19 +171,14 @@ docker compose up -d
 
 **Terminal 2: MLflow**
 
-```bash
-python -m mlflow ui --port 5000
-```
+1. Select a research paper.
+2. Choose an explanation style.
+3. Select the desired summary length.
+4. Click **Summarize**.
+5. The application generates a structured AI-powered summary using an LLM.
 
-- MLflow: http://localhost:5000
+---
 
-**Terminal 3: Streamlit Application**
-
-```bash
-python -m streamlit run main.py
-```
-
-- Application: http://localhost:8501
 
 ## Usage
 
@@ -206,6 +201,4 @@ python -m streamlit run main.py
 
 **Manthan Terse**
 
-- GitHub: [ManthanTerse](https://github.com/ManthanTerse)
-
-If you find this project useful, consider giving it a star.
+If you found this project helpful, consider giving it a ⭐ on GitHub!
